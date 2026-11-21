@@ -1,45 +1,58 @@
 
 <?php
 
-class Produk {
-    // Property
-    public $kode;
-    public $nama;
-    public $harga;
-    public $stok;
+// Memanggil file class Produk
+require_once __DIR__ . '/Produk/produk.php';
 
-    // Constant
-    const PAJAK = 0.11;
+// Menggunakan namespace dan class Produk
+use Toko\Produk\Produk;
 
-    // Constructor
-    public function __construct($kode, $nama, $harga, $stok) {
-        $this->kode = $kode;
-        $this->nama = $nama;
-        $this->harga = $harga;
-        $this->stok = $stok;
-    }
-
-    // Method menghitung harga setelah pajak
-    public function hitungHargaPajak() {
-        return $this->harga + ($this->harga * self::PAJAK);
-    }
-
-    // Method menampilkan informasi produk
-    public function tampilkanProduk() {
-        echo "Produk: " . $this->nama . "<br>";
-        echo "Harga: Rp" . number_format($this->harga, 0, ',', '.') . "<br>";
-        echo "Stok: " . $this->stok . "<br>";
-        echo "Pajak: " . (self::PAJAK * 100) . "%<br>";
-
-        echo "Total harga setelah pajak: Rp" .
-            number_format($this->hitungHargaPajak(), 0, ',', '.') . "<br>";
-    }
-}
-
-// Membuat objek produk
+// Membuat objek menggunakan constructor
 $produk1 = new Produk("P001", "Laptop", 10000000, 5);
 
-// Menampilkan output
+// Menampilkan informasi produk
+echo "<h2>Informasi Produk</h2>";
 $produk1->tampilkanProduk();
+
+echo "<hr>";
+
+// Contoh penggunaan Getter
+echo "<h2>Contoh Getter</h2>";
+
+echo "Kode Produk: " . $produk1->getKode() . "<br>";
+echo "Nama Produk: " . $produk1->getNama() . "<br>";
+echo "Harga: Rp" .
+    number_format($produk1->getHarga(), 0, ',', '.') . "<br>";
+echo "Stok: " . $produk1->getStok() . "<br>";
+
+echo "<hr>";
+
+// Contoh penggunaan Setter
+echo "<h2>Contoh Setter</h2>";
+
+$produk1->setKode("P002");
+$produk1->setNama("Komputer");
+$produk1->setHarga(12000000);
+$produk1->setStok(10);
+
+echo "Kode Baru: " . $produk1->getKode() . "<br>";
+echo "Nama Baru: " . $produk1->getNama() . "<br>";
+echo "Harga Baru: Rp" .
+    number_format($produk1->getHarga(), 0, ',', '.') . "<br>";
+echo "Stok Baru: " . $produk1->getStok() . "<br>";
+
+echo "<hr>";
+
+// Contoh Static Method
+echo "<h2>Contoh Static Method</h2>";
+
+echo "Pajak: Rp" .
+    number_format(
+        Produk::hitungPajak(10000000),
+        0, ',', '.'
+    );
+
+// Menghapus objek
+unset($produk1);
 
 ?>
