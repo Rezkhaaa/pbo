@@ -1,8 +1,8 @@
 <?php
 namespace Toko\Produk;
 
-class Produk {
-    // Property menggunakan private
+class Produk
+{
     private $kode;
     private $nama;
     private $harga;
@@ -11,88 +11,34 @@ class Produk {
     // Constant
     const PAJAK = 0.11;
 
-    // Constructor
-    public function __construct($kode, $nama, $harga, $stok) {
+    public function __construct($kode, $nama, $harga, $stok)
+    {
         $this->kode = $kode;
         $this->nama = $nama;
-        $this->harga = $harga;
-        $this->stok = $stok;
+        $this->harga = max(0, (float)$harga);
+        $this->stok = max(0, (int)$stok);
     }
 
-    // Getter
-    public function getKode() {
-        return $this->kode;
+    public function getKode() { return $this->kode; }
+    public function getNama() { return $this->nama; }
+    public function getHarga() { return $this->harga; }
+    public function getStok() { return $this->stok; }
+
+    public function setKode($kode) { $this->kode = trim($kode); }
+    public function setNama($nama) { $this->nama = trim($nama); }
+    public function setHarga($harga) { if ($harga >= 0) $this->harga = (float)$harga; }
+    public function setStok($stok) { if ($stok >= 0) $this->stok = (int)$stok; }
+
+    public function hitungHargaPajak()
+    {
+        return $this->harga * (1 + self::PAJAK);
     }
 
-    public function getNama() {
-        return $this->nama;
+    public static function hitungPajak($harga)
+    {
+        return max(0, (float)$harga) * self::PAJAK;
     }
 
-    public function getHarga() {
-        return $this->harga;
-    }
-
-    public function getStok() {
-        return $this->stok;
-    }
-
-    // Setter
-    public function setKode($kode) {
-        $this->kode = $kode;
-    }
-
-    public function setNama($nama) {
-        $this->nama = $nama;
-    }
-
-    public function setHarga($harga) {
-        if ($harga >= 0) {
-            $this->harga = $harga;
-        }
-    }
-
-    public function setStok($stok) {
-        if ($stok >= 0) {
-            $this->stok = $stok;
-        }
-    }
-
-    // Destructor
-    public function __destruct() {
-        echo "<br>Objek produk " . $this->nama . " telah dihapus.";
-    }
-
-    // Method menghitung harga setelah pajak
-    public function hitungHargaPajak() {
-        return $this->harga + ($this->harga * self::PAJAK);
-    }
-
-    // Static method menghitung pajak
-    public static function hitungPajak($harga) {
-        return $harga * self::PAJAK;
-    }
-
-    // Method menampilkan informasi produk
-    public function tampilkanProduk() {
-        echo "Kode Produk: " . $this->getKode() . "<br>";
-        echo "Nama Produk: " . $this->getNama() . "<br>";
-
-        echo "Harga: Rp" .
-            number_format($this->getHarga(), 0, ',', '.') . "<br>";
-
-        echo "Stok: " . $this->getStok() . "<br>";
-        echo "Pajak: " . (self::PAJAK * 100) . "%<br>";
-
-        echo "Nominal Pajak: Rp" .
-            number_format(
-                self::hitungPajak($this->getHarga()),
-                0, ',', '.'
-            ) . "<br>";
-
-        echo "Total harga setelah pajak: Rp" .
-            number_format(
-                $this->hitungHargaPajak(),
-                0, ',', '.'
-            ) . "<br>";
-    }
+    public function getJenis() { return 'Umum'; }
+    public function getGaransi() { return 0; }
 }
